@@ -1,0 +1,61 @@
+import "server-only";
+import { readFileSync } from "node:fs";
+import { readBuildInfo } from "@/lib/build-info";
+
+function num(value: string | undefined, fallback: number) {
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? n : fallback;
+}
+
+let keyCache: { file: string; pem: string } | undefined;
+
+/** PEM from the variable itself, or from a file path (handy for local dev). */
+function loadKey(inline: string | undefined, file: string | undefined) {
+  if (inline) return inline.replace(/\\n/g, "\n");
+  if (!file) return "";
+  if (keyCache?.file !== file) {
+    try {
+      keyCache = { file, pem: readFileSync(file, "utf8") };
+    } catch {
+      return "";
+    }
+  }
+  return keyCache.pem;
+}
+
+let build: ReturnType<typeof readBuildInfo> | undefined;
+function buildInfo() {
+  build ??= readBuildInfo();
+  return build;
+}
+
+/** Runtime settings. Read on each call so one build serves every environment. */
+export function config() {
+  const env = process.env;
+  const privateKey = loadKey(env.GITHUB_APP_PRIVATE_KEY, env.GITHUB_APP_PRIVATE_KEY_FILE);
+  const appConfigured = Boolean(env.GITHUB_APP_ID && privateKey);
+  return {
+    org: env.GITHUB_ORG ?? "thesebaz007",
+    appId: env.GITHUB_APP_ID ?? "",
+    privateKey,
+    installationId: env.GITHUB_APP_INSTALLATION_ID
+      ? Number(env.GITHUB_APP_INSTALLATION_ID)
+      : undefined,
+    clientId: env.GITHUB_APP_CLIENT_ID ?? "",
+    clientSecret: env.GITHUB_APP_CLIENT_SECRET ?? "",
+    webhookSecret: env.GITHUB_WEBHOOK_SECRET ?? "",
+    portalUrl: (env.PORTAL_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+    sessionSecret: env.SESSION_SECRET ?? "",
+    opsRepo: env.OPS_REPO ?? "14441-front-consumer-nextjs",
+    docsTopic: env.DOCS_TOPIC ?? "docs",
+    staleDays: num(env.STALE_DAYS, 30),
+    // Demo mode is opt-in and refused when a real App is configured.
+    demo: env.PORTAL_DEMO === "1" && !appConfigured,
+    appConfigured,
+    timeZone: env.PORTAL_TIMEZONE ?? "America/Bogota",
+    version: buildInfo().version,
+    environment: env.APP_ENVIRONMENT ?? "local",
+  };
+}
+
+export type PortalConfig = ReturnType<typeof config>;

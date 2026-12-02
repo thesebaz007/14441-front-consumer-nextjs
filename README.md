@@ -16,3 +16,13 @@ read at runtime. `version.json` (written by CI) is served at `/api/version`.
 ```bash
 cd src && npm ci && npm test && npm run build && node .next/standalone/server.js
 ```
+
+## Engineering portal
+`src/` is also the org portal: teams, members, open PRs, stale branches, Markdown docs from every repo
+and IssueOps requests, read live through the GitHub App `14441-nextjs-app`. Setup, settings and the
+IssueOps flow: [docs/portal.md](docs/portal.md).
+
+```bash
+cd src && cp .env.example .env.local   # PORTAL_DEMO=1 for sample data without a GitHub App
+npm ci && npm run dev
+```
