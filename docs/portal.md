@@ -108,6 +108,9 @@ cp .env.example .env.local
 # Option A: PORTAL_DEMO=1 for sample data.
 # Option B: real data. Set GITHUB_APP_ID and GITHUB_APP_PRIVATE_KEY_FILE (path to the .pem, outside
 #           any repo) and PORTAL_DEV_LOGIN=<your login> to skip OAuth while developing.
+# Real sign-in locally: GITHUB_APP_CLIENT_SECRET_FILE (file with only the secret, outside any repo),
+#           an empty PORTAL_DEV_LOGIN, and http://localhost:3000/api/auth/callback in the App's
+#           Callback URLs.
 npm ci && npm run dev
 ```
 `npm test` covers Markdown sanitizing and link rewriting, sessions and IssueOps validation.

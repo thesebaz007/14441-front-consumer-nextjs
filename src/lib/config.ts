@@ -29,6 +29,17 @@ function buildInfo() {
   return build;
 }
 
+/** Client secret from the variable, or (local dev) from a one-line file. */
+function loadSecret(inline: string | undefined, file: string | undefined) {
+  if (inline) return inline.trim();
+  if (!file) return "";
+  try {
+    return readFileSync(file, "utf8").trim();
+  } catch {
+    return "";
+  }
+}
+
 /** Runtime settings. Read on each call so one build serves every environment. */
 export function config() {
   const env = process.env;
@@ -42,7 +53,7 @@ export function config() {
       ? Number(env.GITHUB_APP_INSTALLATION_ID)
       : undefined,
     clientId: env.GITHUB_APP_CLIENT_ID ?? "",
-    clientSecret: env.GITHUB_APP_CLIENT_SECRET ?? "",
+    clientSecret: loadSecret(env.GITHUB_APP_CLIENT_SECRET, env.GITHUB_APP_CLIENT_SECRET_FILE),
     webhookSecret: env.GITHUB_WEBHOOK_SECRET ?? "",
     portalUrl: (env.PORTAL_URL ?? "http://localhost:3000").replace(/\/$/, ""),
     sessionSecret: env.SESSION_SECRET ?? "",
