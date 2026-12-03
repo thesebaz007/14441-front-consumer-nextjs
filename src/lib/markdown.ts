@@ -15,7 +15,8 @@ import { unified } from "unified";
 export type Heading = { id: string; text: string; depth: 2 | 3 };
 export type RenderedDoc = { html: string; headings: Heading[]; title: string | null };
 
-type Ctx = { org: string; repo: string; path: string; branch: string };
+/** linkBase: where relative .md links point inside the portal (default /docs/<repo>). */
+type Ctx = { org: string; repo: string; path: string; branch: string; linkBase?: string };
 
 /* --------------------------------------------------------------- helpers */
 
@@ -118,7 +119,7 @@ function rehypeRepoLinks(ctx: Ctx) {
         const [pathPart, hash] = href.split("#");
         const target = resolvePath(ctx.path, decodeURIComponent(pathPart));
         el.properties.href = /\.(md|mdx|markdown)$/i.test(target)
-          ? `/docs/${ctx.repo}/${target}${hash ? `#${hash}` : ""}`
+          ? `${ctx.linkBase ?? `/docs/${ctx.repo}`}/${target}${hash ? `#${hash}` : ""}`
           : `https://github.com/${ctx.org}/${ctx.repo}/blob/${ctx.branch}/${target}`;
       }
       if (el.tagName === "img" && typeof el.properties.src === "string") {

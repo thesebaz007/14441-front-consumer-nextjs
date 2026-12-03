@@ -373,7 +373,7 @@ export async function getDocSources(): Promise<DocSource[]> {
   const repos = (await getRepos()).filter((r) => !r.isArchived && r.defaultBranch);
   const sources = await Promise.all(
     repos.map(async (r): Promise<DocSource | null> => {
-      const isDocsRepo = r.topics.includes(c.docsTopic) || /-docs?$/.test(r.name);
+      const isDocsRepo = r.name === c.wikiRepo || r.topics.includes(c.docsTopic) || /-docs?$/.test(r.name);
       try {
         const { data } = await o.rest.git.getTree({
           owner: c.org,

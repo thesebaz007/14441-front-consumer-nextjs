@@ -68,6 +68,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
 }
 
 async function Palette() {
+  const c = config();
   const [repos, docs] = await Promise.all([
     getRepos().catch(() => []),
     getDocSources().catch(() => []),
@@ -82,7 +83,7 @@ async function Palette() {
     ...docs.flatMap((s) =>
       s.files.map((f) => ({
         label: f.title,
-        href: `/docs/${s.repo}/${f.path}`,
+        href: s.repo === c.wikiRepo ? `/wiki/${f.path}` : `/docs/${s.repo}/${f.path}`,
         group: "doc" as const,
         hint: `${s.repo} · ${f.path}`,
       })),

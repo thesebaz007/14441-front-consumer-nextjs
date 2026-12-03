@@ -9,7 +9,8 @@ through a GitHub App and shows it in one place:
 | Teams y miembros | Teams with their members and repos, members with role |
 | Pull requests | Every open PR with review state, checks, size and labels |
 | Ramas stale | Branches without commits for `STALE_DAYS`, with or without an open PR |
-| Documentación | `README.md` and `docs/**/*.md` of every repo, and whole repos with the `docs` topic |
+| Wiki | The org wiki repo (`WIKI_REPO`, default `14441-wiki`) with its file tree, Mermaid and table of contents |
+| Docs de repos | `README.md` and `docs/**/*.md` of every repo, and whole repos with the `docs` topic |
 | Operaciones | IssueOps catalog, request form and request history |
 | Estado del portal | Configuration and App permission checks |
 
@@ -65,6 +66,7 @@ All read at runtime, so one build serves every environment.
 | `PORTAL_URL` | `https://app-14441-web-dev.azurewebsites.net` | |
 | `APP_ENVIRONMENT` | `dev` / `qa` / `prod` | |
 | `OPS_REPO` | `14441-front-consumer-nextjs` | |
+| `WIKI_REPO` | `14441-wiki` | |
 | `DOCS_TOPIC` | `docs` | |
 | `STALE_DAYS` | `30` | |
 | `PORTAL_TIMEZONE` | `America/Bogota` | |

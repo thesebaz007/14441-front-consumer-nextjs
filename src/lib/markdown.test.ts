@@ -18,6 +18,11 @@ test("relative .md links stay in the portal, other files go to GitHub", async ()
   assert.match(html, /href="https:\/\/github\.com\/acme\/engineering-docs\/blob\/main\/guides\/diagram\.drawio"/);
 });
 
+test("linkBase sends wiki links to the wiki route", async () => {
+  const { html } = await renderMarkdown("[r](../runbooks/rollback.md)", { ...ctx, linkBase: "/wiki" });
+  assert.match(html, /href="\/wiki\/runbooks\/rollback\.md"/);
+});
+
 test("relative images go through the raw proxy", async () => {
   const { html } = await renderMarkdown("![d](img/flow.png)", ctx);
   assert.match(html, /src="\/api\/docs\/raw\/engineering-docs\/guides\/img\/flow\.png"/);

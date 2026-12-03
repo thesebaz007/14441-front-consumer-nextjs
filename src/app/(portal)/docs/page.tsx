@@ -28,7 +28,7 @@ export default function DocsIndex() {
 
 async function Sources() {
   await requireUser();
-  const { docsTopic, org } = config();
+  const { docsTopic, org, wikiRepo } = config();
   const res = await safe(getDocSources());
   if (!res.ok) return <DataError error={res.error} hint={res.hint} />;
   if (!res.data.length) {
@@ -53,7 +53,7 @@ async function Sources() {
             {hubs.map((s) => {
               const folders = [...new Set(s.files.map((f) => f.path.split("/").slice(0, -1).join("/")).filter(Boolean))];
               return (
-                <Link key={s.repo} href={`/docs/${s.repo}/${s.files[0].path}`} className="group block rounded-2xl">
+                <Link key={s.repo} href={s.repo === wikiRepo ? "/wiki" : `/docs/${s.repo}/${s.files[0].path}`} className="group block rounded-2xl">
                   <Card className="relative overflow-hidden p-6 transition group-hover:-translate-y-0.5 group-hover:shadow-glow">
                     <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-gradient-to-br from-aqua-400/20 to-teal-glow/5 blur-3xl" />
                     <div className="flex items-center gap-3">

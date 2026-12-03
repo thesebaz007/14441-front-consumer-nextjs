@@ -59,6 +59,7 @@ export function config() {
     sessionSecret: env.SESSION_SECRET ?? "",
     opsRepo: env.OPS_REPO ?? "14441-front-consumer-nextjs",
     docsTopic: env.DOCS_TOPIC ?? "docs",
+    wikiRepo: env.WIKI_REPO ?? "14441-wiki",
     staleDays: num(env.STALE_DAYS, 30),
     // Demo mode is opt-in and refused when a real App is configured.
     demo: env.PORTAL_DEMO === "1" && !appConfigured,

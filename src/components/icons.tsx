@@ -1,5 +1,6 @@
 import {
   Activity,
+  BookMarked,
   BookOpen,
   GitBranch,
   GitPullRequest,
@@ -16,6 +17,7 @@ const MAP = {
   pr: GitPullRequest,
   branch: GitBranch,
   book: BookOpen,
+  wiki: BookMarked,
   zap: Zap,
   activity: Activity,
 } satisfies Record<NavIcon, unknown>;
